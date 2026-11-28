@@ -119,6 +119,28 @@
 
   $('.hero-content').classList.add('float-in');
 
+  function setSectionExpanded(section, expanded) {
+    if (expanded) {
+      if (section.classList.contains('active')) return;
+      section.classList.add('active');
+      section.style.maxHeight = section.scrollHeight + 'px';
+      var finishExpansion = function (event) {
+        if (event.target !== section || event.propertyName !== 'max-height') return;
+        section.removeEventListener('transitionend', finishExpansion);
+        if (section.classList.contains('active')) section.style.maxHeight = 'none';
+      };
+      section.addEventListener('transitionend', finishExpansion);
+      return;
+    }
+
+    if (!section.classList.contains('active')) return;
+    section.style.maxHeight = section.scrollHeight + 'px';
+    // Measure the expanded state before animating closed.
+    void section.offsetHeight;
+    section.classList.remove('active');
+    section.style.maxHeight = '50px';
+  }
+
   // Collapsible sections (click or Enter/Space on the heading)
   $$('.content').forEach(function (section) {
     var h = $('h1', section);
@@ -127,7 +149,8 @@
     h.setAttribute('aria-expanded', 'false');
 
     function toggle() {
-      var open = section.classList.toggle('active');
+      var open = !section.classList.contains('active');
+      setSectionExpanded(section, open);
       h.setAttribute('aria-expanded', String(open));
     }
     h.addEventListener('click', toggle);
@@ -139,7 +162,7 @@
   function openSection(id) {
     var section = document.getElementById(id);
     if (!section) return;
-    section.classList.add('active');
+    setSectionExpanded(section, true);
     $('h1', section).setAttribute('aria-expanded', 'true');
     // wait for the expand transition (0.3s) so the final position is right
     setTimeout(function () {

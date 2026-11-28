@@ -1,6 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector(".nav");
 
+  function setContentExpanded(section, expanded) {
+    if (expanded) {
+      if (section.classList.contains('active')) return;
+      section.classList.add('active');
+      section.style.maxHeight = section.scrollHeight + 'px';
+      const finishExpansion = (event) => {
+        if (event.target !== section || event.propertyName !== 'max-height') return;
+        section.removeEventListener('transitionend', finishExpansion);
+        if (section.classList.contains('active')) section.style.maxHeight = 'none';
+      };
+      section.addEventListener('transitionend', finishExpansion);
+      return;
+    }
+
+    if (!section.classList.contains('active')) return;
+    section.style.maxHeight = section.scrollHeight + 'px';
+    // Measure the expanded state before animating closed.
+    void section.offsetHeight;
+    section.classList.remove('active');
+    section.style.maxHeight = '50px';
+  }
+
   /* -- (1)  Scroll () -- */
 
   // window.addEventListener("scroll", fixNav);
@@ -42,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const header = targetSection.querySelector('h1');
       if (header) {
         const content = header.parentElement;
-        if (content) content.classList.add('active');
+        if (content) setContentExpanded(content, true);
 
         setTimeout(() => {
           const navHeight = document.querySelector('.nav').offsetHeight;
@@ -61,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.content h1').forEach((header) => {
     header.addEventListener('click', () => {
       const content = header.parentElement;
-      content.classList.toggle('active');
+      setContentExpanded(content, !content.classList.contains('active'));
     });
   });
 
@@ -442,8 +464,9 @@ document.addEventListener('DOMContentLoaded', () => {
           closeModalWithAnimation(document.getElementById('sign-in-modal'));
           setTimeout(() => {
             // Remove 'active' from all, then add to target (for collapsible)
-            document.querySelectorAll('.content').forEach(sec => sec.classList.remove('active'));
-            targetSection.classList.add('active');
+            document.querySelectorAll('.content').forEach(sec => {
+              setContentExpanded(sec, sec === targetSection);
+            });
 
             // Wait for the content to expand before scrolling (matches nav logic)
             setTimeout(() => {
@@ -454,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 behavior: 'smooth',
               });
             }, 300); // Delay to allow the content to expand (matches CSS transition time)
-          }, 350); // Wait for modal close animation
+          }, 550); // Wait for modal close animation
         }
       });
     });
@@ -467,7 +490,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       modal.style.display = 'none';
       modal.style.opacity = '1';
-    }, 300);
+    }, 500);
   }
 
   // Update position on resize
