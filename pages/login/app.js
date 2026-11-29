@@ -526,7 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		if (!isScrollable) return true;
 
 		// Otherwise require actual scroll to bottom
-		return box.scrollTop + box.clientHeight >= box.scrollHeight;
+		return box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
 	  });
 
 	  agreeCheckbox.disabled = !allScrolled;

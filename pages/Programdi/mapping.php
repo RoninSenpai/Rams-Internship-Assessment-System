@@ -33,7 +33,12 @@
                 </svg>
                 <span id="notifBadge" class="notif-badge" style="display: none;">0</span>
             </div>
-            <div class="profile-circle"></div>
+            <details class="profile-menu">
+                <summary class="profile-circle" aria-label="Account options"></summary>
+                <div class="profile-panel">
+                    <a class="logout-menu-item" href="../login/logout.php">Log out</a>
+                </div>
+            </details>
         </div>
     </header>
 
