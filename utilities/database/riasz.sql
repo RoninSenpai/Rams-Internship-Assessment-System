@@ -147,6 +147,8 @@ CREATE TABLE `companies` (
   `company_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `company_website` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `company_address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `company_business_hours` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
+  `company_logo_path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `intern_allowance` decimal(15,2) DEFAULT NULL,
   `partnership_status` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `max_internslots` int DEFAULT NULL,
